@@ -1,238 +1,165 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ligadour2 - Liga de Futsal</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Liga da UR-2 | O maior campeonato de futsal do Ibura</title>
+<meta name="description" content="Campeões, placares, escudos dos times e inscrição da Liga da UR-2, o campeonato de futsal da Quadra do Palmeirinha, no Ibura, Recife.">
+<meta name="theme-color" content="#1c4fae">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Liga da UR-2, futsal no Ibura">
+<meta property="og:description" content="Veja os campeões, sorteie os grupos e monte o teu mata-mata.">
+<meta property="og:image" content="https://ligadaur2.netlify.app/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/icone.png">
+<link rel="preload" href="assets/fontes/bowlby-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-    <nav>
-        <div class="nav-container">
-            <img id="league-logo" src="images/logo.png" alt="Logo Ligadour2">
-            <!-- <div class="dev-credit">Desenvolvido por @riquelme.dev</div> -->
+<a class="pular" href="#campeoes">Pular para o conteúdo</a>
+<header class="topo">
+  <a href="#inicio" class="marca"><img src="assets/logo.webp" alt="Liga da UR-2, início" width="52" height="52"></a>
+  <nav aria-label="Seções"><a href="#campeoes">Campeões</a><a href="#edicao">Edição</a><a href="#palpite">Mata-mata</a><a href="#times">Times</a></nav>
+  <a class="botao mini" href="#inscricao">Inscrever time</a>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <svg class="linhas" viewBox="0 0 1440 820" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><path d="M1460 560C1200 590 1010 700 960 840H1460Z"/></svg>
+  <div class="faixa duas">
+    <div>
+      <h1><span>Liga</span> <span>da UR-2</span></h1>
+      <p class="chamada">O maior campeonato de futsal do Ibura. Quadra do Palmeirinha lotada, mureta cheia e taça na mesa.</p>
+      <div class="acoes"><a class="botao" href="#inscricao">Inscrever meu time</a><a class="botao vazado" href="#palpite">Montar o mata-mata</a></div>
+    </div>
+    <div class="meio"><div class="placar" id="placar" role="group" aria-label="Placares que marcaram a liga">
+      <div class="placar-topo"><span id="p-fase"></span><span id="p-ano"></span></div>
+      <div class="placar-jogo">
+        <div class="lado"><img id="p-e1" alt="" width="204" height="204"><b id="p-n1"></b></div>
+        <div class="gols"><i id="p-g1"></i><small>x</small><i id="p-g2"></i></div>
+        <div class="lado"><img id="p-e2" alt="" width="204" height="204"><b id="p-n2"></b></div>
+      </div>
+      <div class="placar-pe"><button id="p-ant" aria-label="Placar anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="p-pausa" aria-pressed="false">Pausar</button><button id="p-prox" aria-label="Próximo placar"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    </div></div>
+  </div>
+  <div class="faixa catraca" id="catraca" hidden>
+    <span>A catraca do site já girou</span><strong id="giros" aria-live="off"></strong><span>vezes</span>
+  </div>
+</section>
+
+<section class="mureta" aria-label="Quem faz a liga">
+  <ul>
+    <li><small>Realização</small><a href="https://www.instagram.com/jneto.dasaude/" target="_blank" rel="noopener" data-c="instagram:realizacao">Neto da Saúde</a></li>
+    <li><small>Patrocínio</small><a href="https://www.instagram.com/linkworldtelecom/" target="_blank" rel="noopener" data-c="instagram:linkworld">LinkWorld Telecom</a></li>
+    <li><small>Patrocínio</small><a href="https://www.instagram.com/jv.servicos_remodelagem/" target="_blank" rel="noopener" data-c="instagram:jv-servicos">JV Serviços</a></li>
+    <li><small>Transmissão</small><a href="https://www.instagram.com/wellington.polemico1/" target="_blank" rel="noopener" data-c="instagram:transmissao">Wellington Polêmico</a></li>
+  </ul>
+</section>
+
+<section class="campeoes" id="campeoes">
+  <div class="faixa">
+    <h2>Quem já levantou a taça</h2>
+    <div class="galeria">
+      <article><img class="foto" src="assets/campeao-bomba.webp" alt="Time do Bomba FC, de camisa rosa, posando na quadra à noite" width="540" height="385" loading="lazy"><div><img src="assets/times/bomba.webp" alt="" width="204" height="204" loading="lazy"><p><b>2024</b><span>Bomba FC</span></p></div><p>Levou a 4ª edição na final contra o Esquina FC, numa sexta à noite de abril.</p></article>
+      <article><img class="foto" src="assets/campeao-truaca.webp" alt="Time do Truaca City, de laranja e verde, posando na quadra" width="979" height="790" loading="lazy"><div><img src="assets/times/truaca.webp" alt="" width="204" height="204" loading="lazy"><p><b>Copa 2022</b><span>Truaca City</span></p></div><p>Fez 3 a 2 no Ewerton Macaquinho e ficou com a Copa da Liga.</p></article>
+      <article><img class="foto" src="assets/campeao-macaquinho.webp" alt="Time do Ewerton Macaquinho, de preto e verde, posando na quadra" width="1000" height="704" loading="lazy"><div><img src="assets/times/macaquinho.webp" alt="" width="204" height="204" loading="lazy"><p><b>2022</b><span>Ewerton Macaquinho</span></p></div><p>Devolveu a derrota de 2021 e bateu o Ur Doido na final da 2ª edição.</p></article>
+      <article><img class="foto" src="assets/campeao-urdoido.webp" alt="Time do Ur Doido, de laranja e preto, posando na quadra" width="1000" height="704" loading="lazy"><div><img src="assets/times/urdoido.webp" alt="" width="204" height="204" loading="lazy"><p><b>2021</b><span>Ur Doido</span></p></div><p>O primeiro campeão da história da liga, em cima do Ewerton Macaquinho.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="edicao" id="edicao">
+  <div class="faixa duas">
+    <div class="taca"><img src="assets/taca.webp" alt="Taça da liga cercada de medalhas numa mesa branca, na quadra" width="491" height="1000" loading="lazy"></div>
+    <div>
+      <h2>O que está em jogo</h2>
+      <div class="contagem" id="contagem" hidden><p>A bola rola em</p><div id="tempo"></div></div>
+      <dl class="premios">
+        <div class="um"><dt>Campeão</dt><dd>R$ 4 mil</dd><dd class="mais">troféu, medalhas e 3 caixas de cerveja</dd></div>
+        <div><dt>Vice</dt><dd>R$ 1 mil</dd><dd class="mais">e medalhas</dd></div>
+        <div><dt>Inscrição</dt><dd>R$ 400</dd><dd class="mais">por time</dd></div>
+      </dl>
+      <ol class="caminho">
+        <li><b>16 times</b><span>em 4 grupos, com 3 jogos pra cada</span></li>
+        <li><b>Quartas</b><span>passam 2 de cada grupo</span></li>
+        <li><b>Semifinal</b><span>vale a vaga na decisão</span></li>
+        <li><b>Final</b><span>com trio elétrico, pagode, sorteios e fogos sem barulho</span></li>
+      </ol>
+      <p class="nota">Jogos sexta e sábado à noite. Os valores são da última edição divulgada: <span id="data-nota">a data e os valores da próxima a liga confirma no WhatsApp.</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="palpite" id="palpite">
+  <div class="faixa">
+    <div class="cabeca"><div><h2>Monta o teu mata-mata</h2><p id="passo"></p></div><button class="botao" id="sortear">Sortear de novo</button></div>
+    <div id="chave" aria-live="polite"></div>
+    <p class="nota">É brincadeira de torcedor. O sorteio de verdade é a liga que faz.</p>
+  </div>
+</section>
+
+<section class="times" id="times">
+  <div class="faixa">
+    <h2>Os escudos da quadra</h2>
+    <p class="chamada">Toca num time pra ver os placares dele na liga.</p>
+    <div class="mural" id="mural"></div>
+    <div class="ficha" id="ficha" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="krow" id="krow">
+  <div class="faixa duas">
+    <div class="figurinha" id="figurinha">
+      <div class="vira">
+        <div class="frente">
+          <span class="num" aria-hidden="true">1</span>
+          <img class="rex" src="assets/rex-goleiro.webp" alt="Rex, o dinossauro mascote da Krow Mobile, abraçado com a bola" width="744" height="914" loading="lazy">
+          <div class="placa"><b>Rex</b><span>Goleiro</span><img src="assets/krow-logo.svg" alt="Krow Mobile" width="103" height="38"></div>
         </div>
-    </nav>
-
-    <header>
-        <div class="banner-container">
-            <div class="banner-overlay">
-                <h1>LIGADOUR2</h1>
-                <p>A maior liga de futsal da região</p>
-                <button class="cta-button" id="open-form">Inscreva-se Agora</button>
-            </div>
-            <div class="banner-slider">
-                <img id="main-banner" src="/images/banner1.png" alt="Banner Ligadour2">
-                <button class="banner-nav prev" aria-label="Imagem anterior"><i
-                        class="fas fa-chevron-left"></i></button>
-                <button class="banner-nav next" aria-label="Próxima imagem"><i
-                        class="fas fa-chevron-right"></i></button>
-            </div>
+        <div class="verso" inert>
+          <b>Rex</b>
+          <dl><div><dt>Time</dt><dd>Krow Mobile</dd></div><div><dt>Posição</dt><dd>Goleiro</dd></div><div><dt>Ponto fraco</dt><dd>Braço curto</dd></div><div><dt>Ponto forte</dt><dd>Abraço grande</dd></div><div><dt>Não deixa passar</dt><dd>Preço alto</dd></div></dl>
+          <img src="assets/krow-logo.svg" alt="Krow Mobile" width="103" height="38">
         </div>
-    </header>
+      </div>
+      <button id="virar" aria-pressed="false">Virar a figurinha</button>
+    </div>
+    <div>
+      <h2>O Rex agarrou essa</h2>
+      <p>Na quadra ele defende a bola. Na <strong>Krow Mobile</strong>, defende o teu bolso: garimpa garrafa, roupa de treino e mais achadinhos na Shopee e no Mercado Livre e junta tudo num lugar só.</p>
+      <div class="acoes"><a class="botao" href="https://krowmobile.shop/achados/fitness?utm_source=ligadaur2&amp;utm_medium=parceria" target="_blank" rel="noopener" data-c="krow:achados-treino">Ver achados de treino</a><a class="solto" href="https://www.instagram.com/krowmobile_/" target="_blank" rel="noopener" data-c="krow:instagram">@krowmobile_</a></div>
+    </div>
+  </div>
+</section>
 
-    <main>
-        <section class="info-section">
-            <div class="section-title">
-                <h2>INFORMAÇÕES DA LIGA</h2>
-            </div>
-            <div class="info-cards">
-                <div class="card">
-                    <div class="card-icon">
-                        <i class="fas fa-money-bill-wave"></i>
-                    </div>
-                    <h3>INSCRIÇÃO</h3>
-                    <p class="price">400 reais</p>
-                </div>
-                <div class="card">
-                    <div class="card-icon">
-                        <i class="fas fa-trophy"></i>
-                    </div>
-                    <h3>CAMPEÃO</h3>
-                    <p>4mil + troféu + medalhas + 3 caixas de cerveja</p>
-                </div>
-                <div class="card">
-                    <div class="card-icon">
-                        <i class="fas fa-medal"></i>
-                    </div>
-                    <h3>VICE-CAMPEÃO</h3>
-                    <p>1mil + medalhas</p>
-                </div>
-            </div>
-        </section>
+<section class="inscricao" id="inscricao">
+  <div class="faixa duas">
+    <div>
+      <h2>Bota teu time na liga</h2>
+      <p>Preenche aqui e o pedido abre pronto no WhatsApp da organização. É só enviar.</p>
+      <figure><img src="assets/quadra-final.webp" alt="Final da liga vista de cima, com arquibancada cheia e fogos atrás do gol" width="720" height="407" loading="lazy"><figcaption>Quadra do Palmeirinha, Avenida Santa Fé, UR-2, Ibura. <a href="https://www.google.com/maps/search/?api=1&amp;query=Quadra+do+Palmeirinha+Avenida+Santa+F%C3%A9+UR-2+Ibura+Recife" target="_blank" rel="noopener" data-c="mapa:quadra">Ver no mapa</a></figcaption></figure>
+    </div>
+    <form id="form" novalidate>
+      <label for="time">Nome do time</label><input id="time" name="time" autocomplete="off" maxlength="50"><p class="erro" id="e-time"></p>
+      <label for="nome">Teu nome</label><input id="nome" name="nome" autocomplete="name" maxlength="60"><p class="erro" id="e-nome"></p>
+      <label for="fone">Telefone com DDD</label><input id="fone" name="fone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(81) 90000-0000"><p class="erro" id="e-fone"></p>
+      <label for="bairro">Bairro <span>(opcional)</span></label><input id="bairro" name="bairro" maxlength="40">
+      <button class="botao">Abrir no WhatsApp</button>
+    </form>
+  </div>
+</section>
+</main>
 
-        <section class="format-section">
-            <div class="section-title">
-                <h2>FORMATO E DATAS</h2>
-            </div>
-            <div class="format-content">
-                <div class="format-item">
-                    <i class="fas fa-calendar-alt"></i>
-                    <p>Início dia <strong>20/02</strong></p>
-                </div>
-                <div class="format-item">
-                    <i class="fas fa-clock"></i>
-                    <p>Jogos: <strong>sexta-feira e sábado à noite</strong></p>
-                </div>
-                <div class="format-item">
-                    <i class="fas fa-users"></i>
-                    <p><strong>16 equipes</strong>, 4 grupos com 4 times</p>
-                </div>
-                <div class="format-item">
-                    <i class="fas fa-futbol"></i>
-                    <p>3 jogos fase de grupo. 4°, semifinal e final.</p>
-                </div>
-            </div>
-        </section>
-
-        <section class="groups-section">
-            <div class="section-title">
-                <h2>TABELA DE GRUPOS</h2>
-            </div>
-            <div class="groups-container">
-                <div class="group">
-                    <h3>GRUPO A</h3>
-                    <div class="team-slot">Time 1</div>
-                    <div class="team-slot">Time 2</div>
-                    <div class="team-slot">Time 3</div>
-                    <div class="team-slot">Time 4</div>
-                </div>
-                <div class="group">
-                    <h3>GRUPO B</h3>
-                    <div class="team-slot">Time 1</div>
-                    <div class="team-slot">Time 2</div>
-                    <div class="team-slot">Time 3</div>
-                    <div class="team-slot">Time 4</div>
-                </div>
-                <div class="group">
-                    <h3>GRUPO C</h3>
-                    <div class="team-slot">Time 1</div>
-                    <div class="team-slot">Time 2</div>
-                    <div class="team-slot">Time 3</div>
-                    <div class="team-slot">Time 4</div>
-                </div>
-                <div class="group">
-                    <h3>GRUPO D</h3>
-                    <div class="team-slot">Time 1</div>
-                    <div class="team-slot">Time 2</div>
-                    <div class="team-slot">Time 3</div>
-                    <div class="team-slot">Time 4</div>
-                </div>
-            </div>
-        </section>
-
-        <section class="attractions-section">
-            <div class="section-title">
-                <h2>ATRAÇÕES NA FINAL</h2>
-            </div>
-            <div class="attractions-list">
-                <div class="attraction-item">
-                    <i class="fas fa-music"></i>
-                    <span>Trio elétrico</span>
-                </div>
-                <div class="attraction-item">
-                    <i class="fas fa-fire"></i>
-                    <span>Fogos de artifício (sem barulho)</span>
-                </div>
-                <div class="attraction-item">
-                    <i class="fas fa-guitar"></i>
-                    <span>Pagode</span>
-                </div>
-                <div class="attraction-item">
-                    <i class="fas fa-gift"></i>
-                    <span>Sorteios para torcida</span>
-                </div>
-                <div class="attraction-item">
-                    <i class="fas fa-tshirt"></i>
-                    <span>Sorteio para torcida uniformizada</span>
-                </div>
-                <div class="attraction-item">
-                    <i class="fas fa-plus-circle"></i>
-                    <span>E muito mais</span>
-                </div>
-            </div>
-        </section>
-
-        <section class="sponsors-section">
-            <div class="section-title">
-                <h2>REALIZAÇÃO E TRANSMISSÃO</h2>
-                <p class="dev-credit-section">Desenvolvido por @riquelme.dev</p>
-            </div>
-            <div class="sponsors-content">
-                <div class="sponsor">
-                    <i class="fas fa-user-tie"></i>
-                    <h3>Realização</h3>
-                    <p>Neto da saúde @JOSE_NET09</p>
-                </div>
-                <div class="sponsor">
-                    <i class="fas fa-broadcast-tower"></i>
-                    <h3>Transmissão oficial</h3>
-                    <p>@WELLINGTON.POLEMICO1</p>
-                </div>
-            </div>
-        </section>
-
-        <section class="form-section" id="form-section">
-            <div class="section-title">
-                <h2>INSCREVA-SE NA LIGA</h2>
-            </div>
-            <div class="form-container">
-                <form id="registration-form">
-                    <div class="form-group">
-                        <label for="name">Nome completo *</label>
-                        <input type="text" id="name" name="name">
-                        <div class="error-message" id="name-error"></div>
-                    </div>
-                    <div class="form-group">
-                        <label for="team">Nome do time *</label>
-                        <input type="text" id="team" name="team">
-                        <div class="error-message" id="team-error"></div>
-                    </div>
-                    <div class="form-group">
-                        <label for="phone">Telefone *</label>
-                        <input type="tel" id="phone" name="phone" placeholder="(00) 00000-0000">
-                        <div class="error-message" id="phone-error"></div>
-                    </div>
-                    <button type="submit" class="submit-button">Enviar Inscrição</button>
-                </form>
-                <div id="success-message" class="success-message">
-                    <i class="fas fa-check-circle"></i>
-                    <h3>Inscrição enviada com sucesso!</h3>
-                    <p>Em breve entraremos em contato para confirmar sua participação.</p>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <div class="footer-content">
-            <div class="footer-logo">
-                <h2>LIGADOUR2</h2>
-                <p>A maior liga de futsal da região</p>
-            </div>
-            <div class="footer-social">
-                <a href="https://instagram.com" target="_blank" aria-label="Instagram do realizador">
-                    <i class="fab fa-instagram"></i> @JOSE_NET09
-                </a>
-                <a href="https://instagram.com" target="_blank" aria-label="Instagram da transmissão">
-                    <i class="fab fa-instagram"></i> @WELLINGTON.POLEMICO1
-                </a>
-            </div>
-            <div class="footer-dev">
-                <p>Desenvolvido por @riquelme.dev</p>
-            </div>
-        </div>
-    </footer>
-
-    <script src="script.js"></script>
+<footer>
+  <div class="faixa">
+    <img src="assets/logo.webp" alt="" width="84" height="84" loading="lazy">
+    <p><a href="https://www.instagram.com/ligadaur2/" target="_blank" rel="noopener" data-c="instagram:perfil">@ligadaur2</a><br><a href="https://wa.me/5581984149996" target="_blank" rel="noopener" data-c="agendar:rodape">(81) 98414-9996</a></p>
+    <p>Parceria <a href="https://www.instagram.com/krowmobile_/" target="_blank" rel="noopener" data-c="krow:instagram">@krowmobile_</a><br>Site por <a href="https://www.instagram.com/riquelme.dev/" target="_blank" rel="noopener" data-c="instagram:riquelme-dev">@riquelme.dev</a></p>
+    <p class="anonimo">O site conta visitas e cliques sem identificar ninguém. O que você escreve na inscrição vai só pro WhatsApp.</p>
+  </div>
+</footer>
+<script src="dados.js"></script>
+<script src="script.js"></script>
 </body>
-
 </html>

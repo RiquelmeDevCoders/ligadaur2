@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Relatório de cliques da Liga da UR-2</title>
+<link rel="icon" type="image/png" href="assets/icone.png">
+<link rel="stylesheet" href="style.css">
+<style>
+.rel{padding-block:44px 80px}.rel h1{font-size:clamp(2.2rem,6vw,3.4rem)}.rel h2{font-size:1.6rem;margin:46px 0 14px}
+.rel .principal{background:var(--roxo);color:#fff;border-radius:8px;padding:26px;margin-top:26px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline}
+.principal b{font:900 5.4rem/.85 var(--p)}.principal span{font-size:1.15rem;max-width:22em}
+.rel table{width:100%;border-collapse:collapse}.rel th,.rel td{padding:10px 6px;border-bottom:2px solid #d3dced;text-align:left}.rel td,.rel thead th+th{text-align:right;font-variant-numeric:tabular-nums}
+.dias-g{display:flex;align-items:end;gap:3px;height:150px;border-bottom:3px solid var(--noite)}
+.dias-g i{flex:1;background:var(--quadra);min-height:2px}.eixo{display:flex;justify-content:space-between;margin-top:6px}
+.lista li{display:grid;grid-template-columns:minmax(0,12em) 1fr auto;gap:12px;align-items:center;padding:7px 0}.lista i{height:14px;background:var(--linha);display:block}
+</style>
+</head>
+<body>
+<header class="topo"><a class="marca" href="./"><img src="assets/logo.webp" alt="Liga da UR-2" width="52" height="52"></a></header>
+<main class="faixa rel" id="rel"><p>Carregando o relatório.</p></main>
+<script>
+{
+// abre com relatorio.html#CODIGO (o código não vai para o servidor do site)
+const rel = document.getElementById('rel'), codigo = location.hash.slice(1);
+const ACOES = [['visita', 'Visitas no site'], ['krow', 'Foram para a Krow'], ['agendar', 'Abriram o WhatsApp da liga'], ['pacote', 'Terminaram o mata-mata'], ['servico', 'Mandaram o palpite'], ['instagram', 'Foram para o Instagram'], ['mapa', 'Abriram o mapa']];
+const NOMES = { 'achados-treino': 'Krow: achados de treino', inscricao: 'Inscrição pelo formulário', rodape: 'WhatsApp pelo rodapé', 'palpite-completo': 'Mata-mata completo', palpite: 'Palpite enviado', perfil: 'Perfil @ligadaur2', realizacao: 'Neto da Saúde', transmissao: 'Transmissão', 'riquelme-dev': '@riquelme.dev' };
+const limpar = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const nome = d => d.acao === 'krow' && d.detalhe === 'instagram' ? 'Krow: Instagram' : NOMES[d.detalhe] || (d.acao === 'pacote' ? '' : '') + d.detalhe.replace(/-/g, ' ').replace(/^./, c => c.toUpperCase());
+const aviso = t => { rel.innerHTML = `<h1>Relatório de cliques</h1><p style="margin-top:16px">${t}</p>`; };
+const br = d => d.split('-').reverse().slice(0, 2).join('/');
+function mostrar(d) {
+  const v = a => d.acoes[a] || { d7: 0, d30: 0, total: 0 }, max = Math.max(1, ...d.dias.map(x => x.visitas)), topo = Math.max(1, ...d.detalhes.map(x => x.n));
+  rel.innerHTML = `<h1>Relatório de cliques</h1><p style="margin-top:10px">${limpar(d.nome)}, nos últimos 30 dias.</p>
+  <div class="principal"><b>${v('krow').d30}</b><span>cliques levados para a Krow pela parceria</span></div>
+  <h2>O que as pessoas fizeram</h2>
+  <table><thead><tr><th>Ação</th><th>7 dias</th><th>30 dias</th><th>Total</th></tr></thead><tbody>${ACOES.map(([a, n]) => `<tr><th scope="row">${n}</th><td>${v(a).d7}</td><td>${v(a).d30}</td><td>${v(a).total}</td></tr>`).join('')}</tbody></table>
+  <h2>Visitas por dia</h2><div class="dias-g" role="img" aria-label="Visitas por dia, máximo de ${max}">${d.dias.map(x => `<i style="height:${x.visitas / max * 100}%" title="${br(x.dia)}: ${x.visitas}"></i>`).join('')}</div><div class="eixo"><span>${br(d.dias[0].dia)}</span><span>${br(d.dias.at(-1).dia)}</span></div>
+  <h2>Mais clicados</h2>${d.detalhes.length ? `<ul class="lista">${d.detalhes.map(x => `<li><span>${limpar(nome(x))}</span><i style="width:${x.n / topo * 100}%"></i><b>${x.n}</b></li>`).join('')}</ul>` : '<p>Os cliques aparecem aqui assim que o site for divulgado.</p>'}`;
+}
+if (!/^[0-9a-f-]{36}$/i.test(codigo)) aviso('Este link está incompleto. Abra o link do relatório inteiro, com o código no final.');
+else fetch('https://tsysustoykoudcijjdgd.supabase.co/rest/v1/rpc/relatorio_site', { method: 'POST', headers: { apikey: 'sb_publishable_VPpQX6xpudNz8G8DfQ_a_w_WVq4W4vJ', 'Content-Type': 'application/json' }, body: JSON.stringify({ p_site: 'liga-da-ur2', p_token: codigo }) })
+  .then(r => r.json()).then(d => d.ok ? mostrar(d) : aviso('Código não reconhecido. Confira o link do relatório.'))
+  .catch(() => aviso('Não foi possível carregar agora. Atualize a página em instantes.'));
+}
+</script>
+</body>
+</html>
